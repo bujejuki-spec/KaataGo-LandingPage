@@ -577,13 +577,15 @@
   .paket .lencana.basic{background:rgba(245,158,11,.16);color:#92400E}
   .paket .lencana.premium{background:rgba(79,70,229,.12);color:var(--brand-dark)}
 
-  /* Harganya satu baris, bukan tiga.
-     "Rp" dan "/bulan" sengaja lebih kecil dan lebih redup: yang dicari
-     mata adalah angkanya, dan dua penyertanya cuma membuatnya terbaca
-     benar. */
+  /* Harganya satu baris. Dulu tiga bagian — "Rp", angkanya, "/bulan" —
+     dan dua penyertanya sengaja lebih redup. Sekarang isinya cuma
+     "Gratis"; kelasnya ditinggalkan karena ia masih mengatur jarak dan
+     perataannya. */
   .paket .baris-harga{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
   .paket .mata{font-size:19px;font-weight:700;color:var(--muted)}
-  .paket .angka{font-size:clamp(34px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1}
+  /* Sedikit lebih kecil daripada saat ia berisi angka: "Gratis" enam
+     huruf, dan pada 42px ia menabrak tepi kartu di layar sempit. */
+  .paket .angka{font-size:clamp(30px,4.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1}
   .paket .per{font-size:14px;color:var(--muted);font-weight:600}
   .paket .satuan{color:var(--muted);font-size:13px;margin:8px 0 0}
 
@@ -599,8 +601,11 @@
   .paket .jalan svg{width:15px;height:15px;flex:none}
 
   .paket-memuat{color:var(--muted);font-size:14.5px}
+  .paket-catatan{color:var(--muted);font-size:13.5px;line-height:1.6;max-width:820px;margin:18px 0 0}
+  .paket-catatan b{color:var(--ink)}
 
-  /* Harga termurah ikut disebut di judul, diisi dari basis data. */
+  /* Disebut di judul bagiannya. Dulu harga termurah dari basis data,
+     sekarang satu kata: gratis. */
   .harga-mulai{font-weight:800;color:var(--ink)}
 
   /* roles */
@@ -1424,17 +1429,27 @@
 <section id="paket">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Paket &amp; harga</p>
-      <h2>Resto rapi, mulai <span class="harga-mulai" id="harga-mulai">dari
-          harga sekali belanja galon</span></h2>
-      <p>Gratis dulu selama masa percobaan — tanpa kartu kredit, tanpa biaya
-         pasang. Kalau cocok, pilih paketnya dari dalam aplikasi, dan naik
-         atau turun paket kapan saja.</p>
+      <p class="kicker">Paket</p>
+      <h2>Aplikasinya <span class="harga-mulai" id="harga-mulai">gratis</span></h2>
+      <p>Tanpa biaya langganan bulanan, tanpa kartu kredit, tanpa biaya
+         pasang. Pilih paketnya dari dalam aplikasi, dan naik atau turun
+         paket kapan saja. <b>Ketentuan berlaku</b> — chat kami lewat
+         WhatsApp untuk detailnya.</p>
     </div>
 
     <div class="paket-grid" id="paket-grid">
-      <p class="paket-memuat">Memuat harga terbaru…</p>
+      <p class="paket-memuat">Memuat paket…</p>
     </div>
+
+    <!-- Disebut sekali lagi di bawah kartunya, bukan cuma di pengantar.
+         "Gratis" yang berdiri sendiri di dalam kartu adalah janji, dan
+         janji yang ketentuannya cuma tertulis di paragraf di atasnya
+         sudah dilewati oleh orang yang menggulir langsung ke kartunya. -->
+    <p class="paket-catatan">Gratis untuk pemakaian aplikasinya.
+       <b>Ketentuan berlaku</b> — sebagian layanan dan biaya disepakati
+       per merchant. <a class="js-wa"
+       href="https://wa.me/6287761875706?text=Halo%2C%20saya%20mau%20tanya%20ketentuan%20paket%20KaataGo."
+       target="_blank" rel="noopener">Tanya ketentuannya lewat WhatsApp</a>.</p>
 
   </div>
 </section>
@@ -1543,11 +1558,10 @@
 
     <details>
       <summary>Berapa biaya langganan per bulannya?</summary>
-      <p>Jauh lebih murah daripada satu mesin kasir, dan tidak ada biaya di
-         muka. Hubungi tim kami untuk hitungan yang pas dengan ukuran resto
-         kamu — sekalian klaim <b>promo perdana</b> yang masih kami buka untuk
-         resto yang bergabung lebih awal. Kuotanya terbatas, jadi jangan
-         sampai kehabisan.</p>
+      <p>Tidak ada. Aplikasinya <b>gratis</b> dipakai — tanpa langganan
+         bulanan dan tanpa biaya di muka. <b>Ketentuan berlaku</b>:
+         sebagian layanan dan biaya disepakati per merchant, jadi hubungi
+         tim kami untuk hitungan yang pas dengan ukuran resto kamu.</p>
       <p><a class="btn btn-primary" id="contact-cta" href="#" style="margin-top:6px">
         Tanya harga &amp; promo
       </a></p>
@@ -1558,7 +1572,7 @@
          dibuka lagi bulan depan, bukan gulungan obrolan. -->
     <p style="margin-top:22px;text-align:center;color:var(--muted);font-size:15px">
       Masih ada yang mau ditanyakan? Chat kami di
-      <a href="https://wa.me/6281316090867?text=Halo%2C%20saya%20mau%20tanya%20soal%20KaataGo."
+      <a class="js-wa" href="https://wa.me/6287761875706?text=Halo%2C%20saya%20mau%20tanya%20soal%20KaataGo."
          target="_blank" rel="noopener">WhatsApp</a>
       atau kirim surel ke
       <a href="mailto:kaatago.app@gmail.com?subject=Pertanyaan%20soal%20KaataGo">kaatago.app@gmail.com</a>.
@@ -1592,7 +1606,7 @@
       <div class="foot-col">
         <h4>Hubungi Kami</h4>
         <div class="foot-social">
-          <a href="https://wa.me/6281316090867?text=Halo%2C%20saya%20mau%20tanya%20soal%20KaataGo."
+          <a class="js-wa" href="https://wa.me/6287761875706?text=Halo%2C%20saya%20mau%20tanya%20soal%20KaataGo."
              target="_blank" rel="noopener" aria-label="WhatsApp KaataGo">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15
@@ -1870,30 +1884,63 @@
       });
     }
 
-    // Tombol "Tanya harga & promo" di FAQ. Isi nomornya sekali di sini
-    // (format internasional tanpa "+", contoh: 6281234567890) dan tombolnya
-    // langsung membuka WhatsApp dengan pesan pembuka yang sudah terisi.
-    var WA_NUMBER = "6281316090867";
-    var contact = document.getElementById("contact-cta");
-    if(contact){
-      if(WA_NUMBER){
-        contact.href = "https://wa.me/" + WA_NUMBER +
-          "?text=" + encodeURIComponent("Halo, saya mau tanya harga langganan KaataGo untuk resto saya.");
-        contact.target = "_blank";
-        contact.rel = "noopener";
-      }else{
-        contact.addEventListener("click", function(e){
-          e.preventDefault();
-          alert("Nomor kontak belum dipasang.\n\nBuka index.html, isi WA_NUMBER di bagian bawah file.");
-        });
+    /* ── Nomor WhatsApp, dibaca dari setelan KaataGo Admin ───────────
+       Diketik mati di sini, nomornya benar sampai hari ia berganti —
+       dan yang menemukannya calon merchant yang mengirim pesan ke
+       nomor yang sudah tidak dipegang siapa pun. Tidak ada galat, tidak
+       ada balasan; dari sisinya, KaataGo sekadar tidak menjawab.
+
+       Nomor di bawah tetap ada sebagai cadangan, dan tautannya sudah
+       benar sejak HTML-nya terkirim: yang gagal memuat setelannya
+       membuka nomor cadangan, bukan tautan mati.
+
+       Cadangannya disalin dari setelan yang sama saat berkas ini
+       terakhir disunting — bukan nomor pertama yang pernah dipakai
+       halaman ini. Cadangan yang tidak ikut diperbarui adalah nomor
+       yang tidak dipegang siapa pun, dan yang menemukannya calon
+       merchant yang pesannya tidak pernah dibalas. */
+    var WA_NUMBER = "6287761875706";
+
+    function pasangNomorWa(nomor){
+      if(!nomor) return;
+      var tautan = document.querySelectorAll("a.js-wa");
+      for(var i = 0; i < tautan.length; i++){
+        // Pesan pembukanya milik masing-masing tautan — yang di FAQ
+        // menanyakan harga, yang di footer menyapa biasa. Yang diganti
+        // cuma nomornya.
+        tautan[i].href = tautan[i].href.replace(
+          /wa\.me\/[0-9]+/, "wa.me/" + nomor);
       }
     }
 
-    /* ── Harga paket, dibaca dari basis data ──────────────────────────
-       Diketik ulang di HTML, harganya benar hari ini dan diam-diam
-       keliru pada hari KaataGo Admin menaikkannya — dan yang
-       menemukannya calon merchant yang membaca satu angka di sini lalu
-       melihat angka lain di aplikasi.
+    var contact = document.getElementById("contact-cta");
+    if(contact){
+      contact.classList.add("js-wa");
+      contact.href = "https://wa.me/" + WA_NUMBER +
+        "?text=" + encodeURIComponent("Halo, saya mau tanya harga langganan KaataGo untuk resto saya.");
+      contact.target = "_blank";
+      contact.rel = "noopener";
+    }
+
+    fetch("https://rqxuwcylaackdoojjycv.supabase.co/rest/v1/setelan_platform"
+          + "?kunci=eq.whatsapp_admin&select=nilai", {
+      headers: { "apikey": "sb_publishable_bXrCthpp93tyt8C0rGOFKA_5oKENCvQ" }
+    })
+      .then(function(r){ return r.ok ? r.json() : null })
+      .then(function(d){
+        var n = (d && d[0] && d[0].nilai || "").replace(/[^0-9]/g, "");
+        // Dipakai hanya kalau bentuknya memang nomor Indonesia, sama
+        // dengan pemeriksaan di aplikasi. Nilai yang separuh terisi
+        // membuat tautannya mati — lebih buruk daripada nomor lama.
+        if(/^62[0-9]{8,14}$/.test(n)) pasangNomorWa(n);
+      })
+      .catch(function(){ /* nomor cadangan sudah terpasang */ });
+
+    /* ── Paket, dibaca dari basis data ───────────────────────────────
+       Nama dan isi tiap paket diketik ulang di HTML akan benar hari ini
+       dan diam-diam keliru pada hari KaataGo Admin menyesuaikannya —
+       dan yang menemukannya calon merchant yang membaca satu hal di
+       sini lalu melihat hal lain di aplikasi.
 
        Kuncinya kunci publik yang memang sudah ikut di dalam APK, dan
        yang dibuka fungsi paket_publik() cuma lima kolom untuk dipajang.
@@ -1906,10 +1953,6 @@
       var API = "https://rqxuwcylaackdoojjycv.supabase.co/rest/v1/rpc/paket_publik";
       var KUNCI = "sb_publishable_bXrCthpp93tyt8C0rGOFKA_5oKENCvQ";
 
-      function rupiah(n){
-        return "Rp " + Number(n || 0).toLocaleString("id-ID");
-      }
-
       function aman(t){
         var d = document.createElement("div");
         d.textContent = t == null ? "" : String(t);
@@ -1919,14 +1962,13 @@
       function gambar(daftar){
         if(!daftar || !daftar.length) return gagal();
 
-        // Harga termurah disebut di judul, diambil dari data yang sama.
-        // Diketik di HTML, angka itu akan benar hari ini dan diam-diam
-        // keliru pada hari harganya naik.
-        var murah = daftar.reduce(function(a, b){
-          return Number(b.harga_bulanan) < Number(a.harga_bulanan) ? b : a;
-        });
-        var judul = document.getElementById("harga-mulai");
-        if(judul) judul.textContent = rupiah(murah.harga_bulanan) + " sebulan";
+        /* Harganya TIDAK lagi dipajang di sini.
+           Billing KaataGo sudah per transaksi, bukan langganan bulanan,
+           jadi `harga_bulanan` nol untuk semua paket — dan "Rp 0/bulan"
+           bukan cara menyebut itu: ia terbaca sebagai harga yang lupa
+           diisi. Yang dipajang sekarang "Gratis", berikut ketentuan
+           berlakunya, karena biaya yang sebenarnya memang disepakati per
+           merchant dan bukan satu angka yang sama untuk semua. */
 
         kotak.innerHTML = daftar.map(function(p){
           var premium = (p.kode || "").toLowerCase() === "premium";
@@ -1936,13 +1978,10 @@
                      aman(p.nama) +
                    '</span>' +
                    '<div class="baris-harga">' +
-                     '<span class="mata">Rp</span>' +
-                     '<span class="angka">' +
-                       Number(p.harga_bulanan || 0).toLocaleString("id-ID") +
-                     '</span>' +
-                     '<span class="per">/bulan</span>' +
+                     '<span class="angka">Gratis</span>' +
                    '</div>' +
-                   '<p class="satuan">per merchant, tanpa biaya pasang</p>' +
+                   '<p class="satuan">per merchant, tanpa biaya pasang ' +
+                     '· ketentuan berlaku</p>' +
                    '<div class="pisah"></div>' +
                    '<p class="ket">' + aman(p.keterangan) + '</p>' +
                    '<div class="jalan">' +
@@ -1959,9 +1998,9 @@
          sedang membaca tebakan. */
       function gagal(){
         kotak.innerHTML =
-          '<p class="paket-memuat">Harga paket sedang tidak bisa dimuat. ' +
+          '<p class="paket-memuat">Daftar paket sedang tidak bisa dimuat. ' +
           'Buka aplikasi KaataGo atau hubungi kami lewat WhatsApp untuk ' +
-          'harga terbarunya.</p>';
+          'isi tiap paketnya.</p>';
       }
 
       fetch(API, {
