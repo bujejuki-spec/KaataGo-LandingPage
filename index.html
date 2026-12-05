@@ -1205,7 +1205,7 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
         <h3>Saldo perusahaan: tunai & bank</h3>
-        <p>Berapa uang perusahaan sekarang, dan di mana — di tangan atau di rekening. Uang QRIS dan transfer masuk tiap jam 5 pagi, mengikuti kapan uangnya benar-benar cair.</p>
+        <p>Berapa uang perusahaan sekarang, dan di mana — di tangan atau di rekening. Pembayaran QRIS dan transfer masuk ke saldo bank, dibukukan tiap jam 5 pagi dengan tanggal pesanannya sendiri — jadi penjualan tanggal 30 tidak pindah ke bulan berikutnya.</p>
       </div>
 
       <div class="card">
@@ -1454,7 +1454,7 @@
       </div>
       <div class="step">
         <h3>Dapur masak</h3>
-        <p>Pesanan muncul di layar chef begitu itu juga, dengan nomor meja dan
+        <p>Pesanan muncul di layar waiters begitu itu juga, dengan nomor meja dan
            catatan tiap porsi.</p>
       </div>
       <div class="step">
@@ -1571,15 +1571,17 @@
 
     <details>
       <summary>Apakah pembayaran QRIS diproses oleh KaataGo?</summary>
-      <p>Tidak. QRIS-nya diproses <b>Xendit</b>, penyedia pembayaran berizin
-         Bank Indonesia. Tiap resto punya sub-akun sendiri di sana, jadi
-         dananya cair langsung ke <b>rekening resto masing-masing</b> —
-         tidak pernah lewat rekening KaataGo.</p>
-      <p>Yang KaataGo lakukan cuma menerbitkan QR-nya dan menandai pesanan
-         lunas begitu Xendit mengabari pembayarannya masuk. Potongan yang
-         ada hanya <b>biaya MDR dari penyedia</b>, dan besarannya tercatat
-         sendiri di Jurnal GL supaya selisih antara yang dibayar customer
-         dan yang cair ke bank selalu punya penjelasan.</p>
+      <p>Tidak, dan uangnya tidak pernah lewat KaataGo. QR yang dipindai
+         customer adalah <b>QRIS milik merchant sendiri</b>, jadi dananya
+         masuk langsung ke akun merchant — sama seperti kalau QR itu
+         ditempel di meja kasir.</p>
+      <p>Yang KaataGo lakukan cuma menampilkan QR-nya di HP customer,
+         menerima bukti bayar yang dia unggah, lalu menunggu
+         <b>kasir memastikannya</b>. Kasir yang memutuskan, bukan
+         aplikasi: QR statis tidak membawa nominal, jadi tidak ada kabar
+         dari mana pun yang bisa dipakai menyatakan sebuah pesanan lunas
+         dengan sendirinya. Pesanan yang buktinya belum disetujui duduk
+         di Pending Payment, bukan dihitung sebagai penjualan.</p>
     </details>
 
     <details>
