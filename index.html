@@ -913,7 +913,7 @@
           </div>
 
           <!-- Chef — menggerakkan status pesanan -->
-          <div class="scene scene-chef" data-bar="Pesanan Masuk" data-tag="Chef" data-scene="6">
+          <div class="scene scene-chef" data-bar="Pesanan Masuk" data-tag="Waiters" data-scene="6">
             <div class="notif-pop">
               <span class="notif-ico">🔔</span>
               <div>
@@ -1150,7 +1150,7 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Akses sesuai peran</h3>
-        <p>Kasir tidak bisa mengubah harga, chef cuma lihat antrean dapur, finance yang pegang uang. Dikunci di server, bukan cuma disembunyikan.</p>
+        <p>Kasir tidak bisa mengubah harga, waiters cuma lihat antrean pesanan, finance yang pegang uang. Dikunci di server, bukan cuma disembunyikan.</p>
       </div>
 
       <div class="card">
@@ -1182,7 +1182,12 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/><path d="M2 9h20"/></svg></div>
         <h3>Konsol web untuk pemilik</h3>
-        <p>Owner, Admin, Finance, dan HR (Human Resource) bisa buka KaataGo dari komputer. Datanya sama persis dengan yang di HP, cuma jauh lebih enak dibaca di layar lebar.</p>
+        <!-- HR sengaja tidak ikut disebut: kartu perannya disembunyikan
+             bersama Absensi dan Payroll, jadi halaman ini tidak lagi
+             punya tempat yang menjelaskan peran itu. Menyebutnya di
+             sini meninggalkan satu nama peran yang tidak pernah
+             diterangkan. -->
+        <p>Owner, Admin, dan Finance bisa buka KaataGo dari komputer. Datanya sama persis dengan yang di HP, cuma jauh lebih enak dibaca di layar lebar.</p>
       </div>
 
       <div class="card">
@@ -1227,16 +1232,22 @@
         <p>Tiap pengeluaran menyebut uangnya diambil dari mana — kas kecil kasir, tunai perusahaan, atau rekening. Pertanyaan “ini uang dari mana” terjawab di baris yang sama.</p>
       </div>
 
+      <!-- DISEMBUNYIKAN sampai diminta ditampilkan lagi.
+           Dikomentari, bukan dihapus: fiturnya ada dan jalan di dalam
+           aplikasi, yang ditunda cuma memajangnya di sini. Dihapus,
+           yang menghidupkannya kembali harus menulis ulang kartunya
+           dari nol — berikut ikonnya.
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
         <h3>Rekening perusahaan</h3>
         <p>Simpan rekening merchant sekali, pakai berulang. Setor ke bank dimulai dari memilih nomor rekening — nama dan banknya mengikuti sendiri.</p>
       </div>
+      -->
 
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8z"/><path d="M13 15h3v1h-3z"/></svg></div>
-        <h3>QRIS Dinamis & QRIS Statis</h3>
-        <p>Pakai QRIS yang nominalnya otomatis, atau QR statis milik merchant sendiri. Pembukuannya dipisah, jadi tidak tercampur.</p>
+        <h3>QRIS milik merchant sendiri</h3>
+        <p>Pelanggan memindai QR statis merchant, lalu mengunggah bukti bayarnya. Kasir yang menyetujui, dan pembukuannya dipisah dari tunai supaya tidak tercampur.</p>
       </div>
 
       <div class="card">
@@ -1251,17 +1262,29 @@
         <p>Atur sendiri menu mana yang muncul dan boleh diubah, per peran dan per merchant. Kasir di satu cabang bisa beda dari kasir di cabang lain.</p>
       </div>
 
+      <!-- DISEMBUNYIKAN sampai diminta ditampilkan lagi.
+           Dikomentari, bukan dihapus: fiturnya ada dan jalan di dalam
+           aplikasi, yang ditunda cuma memajangnya di sini. Dihapus,
+           yang menghidupkannya kembali harus menulis ulang kartunya
+           dari nol — berikut ikonnya.
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
         <h3>Absensi wajah &amp; titik GPS</h3>
         <p>Karyawan absen lewat kamera depan, dan wajahnya dicocokkan dengan yang didaftarkan di awal. Absen di luar radius merchant ditolak, jadi tidak bisa dititipkan. Pencocokannya di HP karyawan sendiri — fotonya tidak dikirim ke mana pun, dan dia menyetujuinya lebih dulu. Yang berhalangan mengajukan izin atau sakit berikut suratnya. Absensi semua karyawan bisa dipantau Owner, Admin, Finance, dan HR (Human Resource).</p>
       </div>
+      -->
 
+      <!-- DISEMBUNYIKAN sampai diminta ditampilkan lagi.
+           Dikomentari, bukan dihapus: fiturnya ada dan jalan di dalam
+           aplikasi, yang ditunda cuma memajangnya di sini. Dihapus,
+           yang menghidupkannya kembali harus menulis ulang kartunya
+           dari nol — berikut ikonnya.
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
         <h3>Payroll yang menghitung sendiri</h3>
         <p>Isi gaji, tanggal gajian, dan potongan BPJS sekali. Sisanya dihitung sendiri dari absensi, termasuk potongan hari tidak masuk. Rekapnya keluar jadi PDF atau Excel berikut kode bank, siap dipakai transfer — dan karyawan bisa unduh slip gajinya sendiri.</p>
       </div>
+      -->
 
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
@@ -1335,14 +1358,19 @@
         </ul>
       </div>
 
+      <!-- Perannya bernama Waiters, bukan Chef.
+           Di dalam aplikasi itulah sebutannya di setiap layar; yang
+           masih "Chef" cuma kunci perannya di basis data, dan kunci itu
+           tidak pernah dibaca siapa pun. Halaman ini menyebut nama yang
+           akan dilihat orang saat dia login. -->
       <div class="role">
-        <span class="tag">Chef / Dapur</span>
+        <span class="tag">Waiters</span>
         <h3>Antrean yang jelas</h3>
         <ul>
           <li>Pesanan masuk real-time</li>
           <li>Catatan dan level pedas terbaca</li>
-          <li>Tandai selesai sekali tap</li>
-          <li>Dikelompokkan per meja</li>
+          <li>Tandai pesanan selesai sekali tap</li>
+          <li>Dikelompokkan per meja, jadi tahu mau diantar ke mana</li>
         </ul>
       </div>
 
@@ -1357,6 +1385,17 @@
         </ul>
       </div>
 
+      <!-- DISEMBUNYIKAN bersama Absensi dan Payroll.
+           Tiga dari empat butirnya adalah dua fitur yang barusan
+           disembunyikan: memantau absensi, memeriksa foto absen, dan
+           tidak memegang gaji. Ditinggalkan tampil, bagian peran ini
+           memajang persis yang tidak mau dipajang di bagian fitur —
+           dan yang tersisa cuma "kelola data karyawan", yang sudah
+           disebut kartu Pemilik / Admin di atas.
+
+           Perannya sendiri ADA dan jalan di aplikasi. Yang ditunda
+           cuma memajangnya di sini; hapus komentar ini untuk
+           menampilkannya kembali.
       <div class="role">
         <span class="tag">HR (Human Resource)</span>
         <h3>Urus orang, bukan uang</h3>
@@ -1367,6 +1406,7 @@
           <li>Tidak memegang gaji — itu tetap urusan Owner &amp; Finance</li>
         </ul>
       </div>
+      -->
 
       <div class="role">
         <span class="tag">Customer</span>
@@ -1963,12 +2003,13 @@
         if(!daftar || !daftar.length) return gagal();
 
         /* Harganya TIDAK lagi dipajang di sini.
-           Billing KaataGo sudah per transaksi, bukan langganan bulanan,
-           jadi `harga_bulanan` nol untuk semua paket — dan "Rp 0/bulan"
-           bukan cara menyebut itu: ia terbaca sebagai harga yang lupa
-           diisi. Yang dipajang sekarang "Gratis", berikut ketentuan
-           berlakunya, karena biaya yang sebenarnya memang disepakati per
-           merchant dan bukan satu angka yang sama untuk semua. */
+           `harga_bulanan` masih terisi di basis data, tapi billing
+           KaataGo sudah berjalan per transaksi — angka bulanan itu
+           tidak lagi menjadi yang ditagihkan ke merchant, dan
+           memajangnya berarti menjanjikan harga yang bukan harganya.
+           Yang dipajang "Gratis", berikut ketentuan berlakunya, karena
+           biaya yang sebenarnya disepakati per merchant dan bukan satu
+           angka yang sama untuk semua. */
 
         kotak.innerHTML = daftar.map(function(p){
           var premium = (p.kode || "").toLowerCase() === "premium";
